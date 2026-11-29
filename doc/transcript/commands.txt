@@ -1,0 +1,11 @@
+# Phase 2 command plugins: dir works before init, stats counts box leaves.
+# Run from a directory containing docs/, plugins/, demo.svg and package.json.
+dir
+init 800 600
+create box n1 120 100 160 60 "开始"
+create box n2 520 100 160 60 "处理数据"
+create line arrow1 280 130 520 130 black
+group flowchart n1 n2 arrow1
+stats
+tree
+dir

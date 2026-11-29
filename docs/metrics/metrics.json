@@ -1,0 +1,1999 @@
+{
+  "generatedFrom": "final",
+  "generatedTo": "p2",
+  "scope": "CLI src/**/*.ts; tests, dependencies, build output and docs excluded",
+  "lineDefinition": "non-blank physical lines",
+  "complexityDefinition": "1 + if/for/while/do/catch/case/ternary/&&/||/?? nodes in the TypeScript AST",
+  "totals": {
+    "before": {
+      "lines": 1179,
+      "complexity": 238
+    },
+    "after": {
+      "lines": 2261,
+      "complexity": 401
+    },
+    "delta": {
+      "lines": 1082,
+      "complexity": 163
+    },
+    "categories": {
+      "kernel": {
+        "before": {
+          "lines": 1171,
+          "complexity": 237
+        },
+        "after": {
+          "lines": 1377,
+          "complexity": 257
+        },
+        "delta": {
+          "lines": 206,
+          "complexity": 20
+        }
+      },
+      "assembly": {
+        "before": {
+          "lines": 8,
+          "complexity": 1
+        },
+        "after": {
+          "lines": 216,
+          "complexity": 56
+        },
+        "delta": {
+          "lines": 208,
+          "complexity": 55
+        }
+      },
+      "plugin": {
+        "before": {
+          "lines": 0,
+          "complexity": 0
+        },
+        "after": {
+          "lines": 668,
+          "complexity": 88
+        },
+        "delta": {
+          "lines": 668,
+          "complexity": 88
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "src/application/CommandHistory.ts",
+      "category": "kernel",
+      "responsibility": "Undo/redo stack and one-edit-one-unit transaction",
+      "before": {
+        "lines": 37,
+        "complexity": 5
+      },
+      "after": {
+        "lines": 38,
+        "complexity": 5
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/application/Editor.ts",
+      "category": "kernel",
+      "responsibility": "Editor facade, IO barrier and event emission",
+      "before": {
+        "lines": 63,
+        "complexity": 5
+      },
+      "after": {
+        "lines": 86,
+        "complexity": 7
+      },
+      "delta": {
+        "lines": 23,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/application/HistoryEntry.ts",
+      "category": "kernel",
+      "responsibility": "Immutable before/after snapshots",
+      "before": {
+        "lines": 15,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 15,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/application/TreeFormatter.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 22,
+        "complexity": 4
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -22,
+        "complexity": -4
+      }
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/CanvasCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 2
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -2
+      }
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 4,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -4,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 19,
+        "complexity": 4
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -19,
+        "complexity": -4
+      }
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/EditCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/HelpCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 32,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -32,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/InitCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 13,
+        "complexity": 2
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -13,
+        "complexity": -2
+      }
+    },
+    {
+      "path": "src/application/commands/ReadCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/RedoCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/SaveCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -12,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -11,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/ShowCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 19,
+        "complexity": 7
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -19,
+        "complexity": -7
+      }
+    },
+    {
+      "path": "src/application/commands/TreeCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/UndoCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -9,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "category": "kernel",
+      "responsibility": "Kernel module",
+      "before": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -10,
+        "complexity": -1
+      }
+    },
+    {
+      "path": "src/application/ports/FileStore.ts",
+      "category": "kernel",
+      "responsibility": "Application port declaration",
+      "before": {
+        "lines": 4,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 4,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/application/ports/SvgCodec.ts",
+      "category": "kernel",
+      "responsibility": "Application port declaration",
+      "before": {
+        "lines": 5,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 5,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/assembly/DefaultAssembly.ts",
+      "category": "assembly",
+      "responsibility": "Code assembly (mode A) of builtin and optional plugins",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 18,
+        "complexity": 2
+      },
+      "delta": {
+        "lines": 18,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/cli/CommandDispatcher.ts",
+      "category": "kernel",
+      "responsibility": "Registry-based command dispatch and error formatting",
+      "before": {
+        "lines": 49,
+        "complexity": 5
+      },
+      "after": {
+        "lines": 28,
+        "complexity": 5
+      },
+      "delta": {
+        "lines": -21,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "category": "kernel",
+      "responsibility": "Readline REPL",
+      "before": {
+        "lines": 18,
+        "complexity": 5
+      },
+      "after": {
+        "lines": 18,
+        "complexity": 5
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/cli/Tokenizer.ts",
+      "category": "kernel",
+      "responsibility": "Double-quoted command tokenizer",
+      "before": {
+        "lines": 26,
+        "complexity": 13
+      },
+      "after": {
+        "lines": 26,
+        "complexity": 13
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Circle.ts",
+      "category": "kernel",
+      "responsibility": "Circle shape",
+      "before": {
+        "lines": 34,
+        "complexity": 8
+      },
+      "after": {
+        "lines": 39,
+        "complexity": 8
+      },
+      "delta": {
+        "lines": 5,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Ellipse.ts",
+      "category": "kernel",
+      "responsibility": "Ellipse shape",
+      "before": {
+        "lines": 43,
+        "complexity": 10
+      },
+      "after": {
+        "lines": 48,
+        "complexity": 10
+      },
+      "delta": {
+        "lines": 5,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Group.ts",
+      "category": "kernel",
+      "responsibility": "Composite container with structural invariants",
+      "before": {
+        "lines": 26,
+        "complexity": 4
+      },
+      "after": {
+        "lines": 37,
+        "complexity": 6
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/domain/Line.ts",
+      "category": "kernel",
+      "responsibility": "Line shape",
+      "before": {
+        "lines": 37,
+        "complexity": 10
+      },
+      "after": {
+        "lines": 42,
+        "complexity": 10
+      },
+      "delta": {
+        "lines": 5,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/NumberValue.ts",
+      "category": "kernel",
+      "responsibility": "Numeric parsing and validation",
+      "before": {
+        "lines": 26,
+        "complexity": 8
+      },
+      "after": {
+        "lines": 26,
+        "complexity": 8
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Point.ts",
+      "category": "kernel",
+      "responsibility": "2D coordinate value object",
+      "before": {
+        "lines": 26,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 26,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Rectangle.ts",
+      "category": "kernel",
+      "responsibility": "Rectangle shape",
+      "before": {
+        "lines": 43,
+        "complexity": 10
+      },
+      "after": {
+        "lines": 48,
+        "complexity": 10
+      },
+      "delta": {
+        "lines": 5,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "category": "kernel",
+      "responsibility": "Abstract shape protocol (geometry, styles, copy, XML tag)",
+      "before": {
+        "lines": 48,
+        "complexity": 12
+      },
+      "after": {
+        "lines": 56,
+        "complexity": 14
+      },
+      "delta": {
+        "lines": 8,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "category": "kernel",
+      "responsibility": "Domain abstraction",
+      "before": {
+        "lines": 34,
+        "complexity": 4
+      },
+      "after": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "delta": {
+        "lines": -34,
+        "complexity": -4
+      }
+    },
+    {
+      "path": "src/domain/SvgDocument.ts",
+      "category": "kernel",
+      "responsibility": "Document tree, lookup, structural edits and clone",
+      "before": {
+        "lines": 141,
+        "complexity": 28
+      },
+      "after": {
+        "lines": 140,
+        "complexity": 29
+      },
+      "delta": {
+        "lines": -1,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/domain/Text.ts",
+      "category": "kernel",
+      "responsibility": "Text shape",
+      "before": {
+        "lines": 33,
+        "complexity": 6
+      },
+      "after": {
+        "lines": 38,
+        "complexity": 6
+      },
+      "delta": {
+        "lines": 5,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/host/NodeDirectoryReader.ts",
+      "category": "assembly",
+      "responsibility": "Filesystem adapter for the dir command port",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 17,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 17,
+        "complexity": 4
+      }
+    },
+    {
+      "path": "src/host/PluginConfigLoader.ts",
+      "category": "assembly",
+      "responsibility": "Config assembly (mode B): parse, resolve, import, instantiate; failure reports",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 150,
+        "complexity": 46
+      },
+      "delta": {
+        "lines": 150,
+        "complexity": 46
+      }
+    },
+    {
+      "path": "src/infrastructure/NodeFileStore.ts",
+      "category": "kernel",
+      "responsibility": "Atomic UTF-8 file adapter",
+      "before": {
+        "lines": 22,
+        "complexity": 4
+      },
+      "after": {
+        "lines": 22,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/infrastructure/SvgTransform.ts",
+      "category": "kernel",
+      "responsibility": "Import-only translate/uniform-scale normalization",
+      "before": {
+        "lines": 43,
+        "complexity": 15
+      },
+      "after": {
+        "lines": 43,
+        "complexity": 15
+      },
+      "delta": {
+        "lines": 0,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/infrastructure/SvgXmlCodec.ts",
+      "category": "kernel",
+      "responsibility": "SVG XML encode/decode through the shape catalog",
+      "before": {
+        "lines": 133,
+        "complexity": 45
+      },
+      "after": {
+        "lines": 134,
+        "complexity": 45
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 0
+      }
+    },
+    {
+      "path": "src/kernel/AttributeHandler.ts",
+      "category": "kernel",
+      "responsibility": "Attribute-handler extension point",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 22,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 22,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/Command.ts",
+      "category": "kernel",
+      "responsibility": "Command extension point and command context",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 15,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 15,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/DirectoryReader.ts",
+      "category": "kernel",
+      "responsibility": "Adapter port for directory listings",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 14,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 14,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/EditCommand.ts",
+      "category": "kernel",
+      "responsibility": "Transactional edit base class used by command plugins",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 16,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 16,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/EditorApi.ts",
+      "category": "kernel",
+      "responsibility": "Application facade published to plugins",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 17,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 17,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/EditorEvents.ts",
+      "category": "kernel",
+      "responsibility": "Editor baseline/change events",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 9,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/ExtensionRegistryView.ts",
+      "category": "kernel",
+      "responsibility": "Read-only registry view used by commands",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 16,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 16,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/HelpText.ts",
+      "category": "kernel",
+      "responsibility": "Two-column help line formatting helper",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 4,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 4,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/HostServices.ts",
+      "category": "kernel",
+      "responsibility": "Host capabilities handed to plugins",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 7,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 7,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/Plugin.ts",
+      "category": "kernel",
+      "responsibility": "Plugin lifecycle contract",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 16,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 16,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/PluginHost.ts",
+      "category": "kernel",
+      "responsibility": "Shared install path: staging, duplicate/manifest checks, rollback",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 74,
+        "complexity": 11
+      },
+      "delta": {
+        "lines": 74,
+        "complexity": 11
+      }
+    },
+    {
+      "path": "src/kernel/PluginMetadata.ts",
+      "category": "kernel",
+      "responsibility": "Manifest contribution types",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 21,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 21,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/PluginRegistry.ts",
+      "category": "kernel",
+      "responsibility": "Live registry and dispatch lookups for commands, shapes, decorators, handlers",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 97,
+        "complexity": 19
+      },
+      "delta": {
+        "lines": 97,
+        "complexity": 19
+      }
+    },
+    {
+      "path": "src/kernel/RegistrationSession.ts",
+      "category": "kernel",
+      "responsibility": "Per-plugin staging of registrations",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 27,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 27,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/ShapeCatalog.ts",
+      "category": "kernel",
+      "responsibility": "Read-side shape catalog port used by the SVG codec",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 6,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 6,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/ShapeProvider.ts",
+      "category": "kernel",
+      "responsibility": "Shape extension point",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 21,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 21,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/TreeDecorator.ts",
+      "category": "kernel",
+      "responsibility": "Tree decorator extension point",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 22,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 22,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/TreeFormatter.ts",
+      "category": "kernel",
+      "responsibility": "Structural-tree renderer that appends decorator labels",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 31,
+        "complexity": 6
+      },
+      "delta": {
+        "lines": 31,
+        "complexity": 6
+      }
+    },
+    {
+      "path": "src/kernel/api.ts",
+      "category": "kernel",
+      "responsibility": "Public plugin API surface (four extension points and safe helpers)",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 19,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 19,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/kernel/index.ts",
+      "category": "kernel",
+      "responsibility": "Kernel extension-point or registry file",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 4,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 4,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/main.ts",
+      "category": "assembly",
+      "responsibility": "Composition root: registry, editor, services, assembly selection, REPL startup",
+      "before": {
+        "lines": 8,
+        "complexity": 1
+      },
+      "after": {
+        "lines": 31,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 23,
+        "complexity": 3
+      }
+    },
+    {
+      "path": "src/plugins/builtin/BuiltinPlugin.ts",
+      "category": "plugin",
+      "responsibility": "Builtin plugin: registers Phase 1 shapes and commands",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 64,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 64,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/AddToCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/BackCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/CanvasCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 2
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/CreateCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 25,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 25,
+        "complexity": 4
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/DeleteCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/FrontCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/GroupCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/HelpCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 19,
+        "complexity": 3
+      },
+      "delta": {
+        "lines": 19,
+        "complexity": 3
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/InitCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/MoveCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 15,
+        "complexity": 2
+      },
+      "delta": {
+        "lines": 15,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/ReadCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/RedoCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/SaveCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/ScaleCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 14,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 14,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/SetCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 22,
+        "complexity": 2
+      },
+      "delta": {
+        "lines": 22,
+        "complexity": 2
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/ShowCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 20,
+        "complexity": 7
+      },
+      "delta": {
+        "lines": 20,
+        "complexity": 7
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/TreeCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/UndoCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/commands/UngroupCommand.ts",
+      "category": "plugin",
+      "responsibility": "Builtin command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/index.ts",
+      "category": "plugin",
+      "responsibility": "Assembly module",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 1,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/CircleShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/EllipseShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/GroupShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/LineShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/RectangleShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/builtin/shapes/TextShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Builtin shape provider registration",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 13,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 13,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/DirCommand.ts",
+      "category": "plugin",
+      "responsibility": "dir command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 13,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 13,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/DirCommandPlugin.ts",
+      "category": "plugin",
+      "responsibility": "dir command plugin entry",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 9,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 9,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/DirectoryListingFormatter.ts",
+      "category": "plugin",
+      "responsibility": "Deterministic dir line formatting and sorting",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 12,
+        "complexity": 5
+      },
+      "delta": {
+        "lines": 12,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/plugins/command-dir/index.ts",
+      "category": "plugin",
+      "responsibility": "Assembly module",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 1,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-stats/StatsCommand.ts",
+      "category": "plugin",
+      "responsibility": "stats command implementation",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 29,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 29,
+        "complexity": 4
+      }
+    },
+    {
+      "path": "src/plugins/command-stats/StatsCommandPlugin.ts",
+      "category": "plugin",
+      "responsibility": "stats command plugin entry",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 10,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 10,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/command-stats/index.ts",
+      "category": "plugin",
+      "responsibility": "Assembly module",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 1,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/Box.ts",
+      "category": "plugin",
+      "responsibility": "Composite box shape (g + rect + text) with invariant hooks",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 56,
+        "complexity": 5
+      },
+      "delta": {
+        "lines": 56,
+        "complexity": 5
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxAttributeHandler.ts",
+      "category": "plugin",
+      "responsibility": "Box AttributeHandler: fill and label semantics",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 19,
+        "complexity": 4
+      },
+      "delta": {
+        "lines": 19,
+        "complexity": 4
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxShapePlugin.ts",
+      "category": "plugin",
+      "responsibility": "Box plugin entry: shape, attributes and decorator",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 15,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 15,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxShapeProvider.ts",
+      "category": "plugin",
+      "responsibility": "Box ShapeProvider: create, read-back validation and creation message",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 28,
+        "complexity": 7
+      },
+      "delta": {
+        "lines": 28,
+        "complexity": 7
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/BoxTypeDecorator.ts",
+      "category": "plugin",
+      "responsibility": "Tree decorator adding (box)",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 7,
+        "complexity": 3
+      },
+      "delta": {
+        "lines": 7,
+        "complexity": 3
+      }
+    },
+    {
+      "path": "src/plugins/shape-box/index.ts",
+      "category": "plugin",
+      "responsibility": "Assembly module",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 1,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/tree-modified-star/ModifiedStarDecorator.ts",
+      "category": "plugin",
+      "responsibility": "Dirty-star decorator state machine",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 62,
+        "complexity": 10
+      },
+      "delta": {
+        "lines": 62,
+        "complexity": 10
+      }
+    },
+    {
+      "path": "src/plugins/tree-modified-star/ModifiedStarPlugin.ts",
+      "category": "plugin",
+      "responsibility": "modified-star plugin entry",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 11,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 11,
+        "complexity": 1
+      }
+    },
+    {
+      "path": "src/plugins/tree-modified-star/index.ts",
+      "category": "plugin",
+      "responsibility": "Assembly module",
+      "before": {
+        "lines": 0,
+        "complexity": 0
+      },
+      "after": {
+        "lines": 1,
+        "complexity": 1
+      },
+      "delta": {
+        "lines": 1,
+        "complexity": 1
+      }
+    }
+  ],
+  "vscode": {
+    "scope": "VSCode extension, listed separately and excluded from CLI deltas",
+    "files": [
+      {
+        "path": "vscode-svg-explorer/src/SvgFileDecorationProvider.ts",
+        "lines": 28,
+        "complexity": 5
+      },
+      {
+        "path": "vscode-svg-explorer/src/SvgOutlineParser.ts",
+        "lines": 333,
+        "complexity": 81
+      },
+      {
+        "path": "vscode-svg-explorer/src/SvgOutlineProvider.ts",
+        "lines": 82,
+        "complexity": 11
+      },
+      {
+        "path": "vscode-svg-explorer/src/extension.ts",
+        "lines": 28,
+        "complexity": 1
+      },
+      {
+        "path": "vscode-svg-explorer/src/paths.ts",
+        "lines": 7,
+        "complexity": 1
+      },
+      {
+        "path": "vscode-svg-explorer/src/positions.ts",
+        "lines": 57,
+        "complexity": 9
+      },
+      {
+        "path": "vscode-svg-explorer/test/outline.test.ts",
+        "lines": 232,
+        "complexity": 6
+      },
+      {
+        "path": "vscode-svg-explorer/test/paths.test.ts",
+        "lines": 32,
+        "complexity": 3
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
   "name": "pj1-svg-editor",
   "version": "0.1.0",
   "private": true,
-  "description": "Object-oriented SVG CLI editor for PJ1 Phase 1",
+  "description": "Object-oriented, plugin-based SVG CLI editor for PJ1 Phase 2",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -13,6 +13,7 @@
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
+    "metrics": "node scripts/metrics.mjs",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {

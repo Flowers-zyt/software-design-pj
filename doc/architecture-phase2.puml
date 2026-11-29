@@ -1,0 +1,28 @@
+@startuml
+skinparam componentStyle rectangle
+component "main.ts\ncomposition root" as Main
+component "assembly\nDefaultAssembly (mode A)" as Assembly
+component "host\nPluginConfigLoader (mode B)\nNodeDirectoryReader" as Host
+component "kernel/public API\nShapeProvider / Command /\nTreeDecorator / AttributeHandler\nPluginHost / PluginRegistry" as Kernel
+component "domain\nShape / Group / SvgDocument" as Domain
+component "application\nEditor / History" as App
+component "infrastructure\nSvgXmlCodec / NodeFileStore" as Infra
+component "cli\nDispatcher / Repl" as CLI
+component "plugins\nbuiltin / stats / dir / box / star" as Plugins
+Main --> Assembly
+Main --> Host
+Main --> Plugins : mode A activation
+Main --> Kernel
+Assembly --> Kernel
+Assembly --> Plugins
+Host --> Kernel
+Host ..> Plugins : dynamic import (mode B)
+Kernel --> Domain
+App --> Domain
+App --> Kernel
+Infra --> Domain
+Infra --> Kernel
+CLI --> Kernel
+Plugins --> Kernel : public api + extension points
+Plugins --> Domain : public shape abstractions
+@enduml

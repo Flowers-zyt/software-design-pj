@@ -1,71 +1,78 @@
-# PJ1 Phase 1 · CLI SVG 编辑器
+# PJ1 Phase 2 · 插件实践与插件式 SVG 编辑器
 
-TypeScript 面向对象实现，支持六种图形、十九条命令、嵌套分组、SVG 读写、原子编辑与撤销重做。
+Phase 1 的 TypeScript/面向对象 CLI SVG 编辑器在 Phase 2 中完成两部分：
 
-- [项目文档：架构、AI 协作过程、一致性自查、质量保证](doc/README.md)
-- [原始任务说明](phase_cli_1.md)
+1. **VSCode 扩展**：Explorer 中 `.svg` 文件显示 `[]` 标记；SVG 源码使用原生 Outline（同一 `DocumentSymbolProvider` 驱动）展示嵌套层级并定位源码。
+2. **CLI 插件式重构**：四个内核侧扩展点（`ShapeProvider`、`Command`、`TreeDecorator`、`AttributeHandler`），`stats`/`dir` 命令插件、`box` 复合图形插件、`modified-star` 与 `(box)` 树标签，以及代码装配 / 配置装配两条路径。
+
+- [项目文档：架构、扩展点清单、两种装配、ADR、VSCode 分析、验收证据](doc/README.md)
+- [VSCode 扩展源码与安装步骤](vscode-svg-explorer/README.md)
+- [指标报告（脚本从 git 历史生成）](docs/metrics/metrics.md)
+- [Phase 2 原始任务说明](phase_cli_2.md)
 - 远程仓库：<https://github.com/Flowers-zyt/software-design-pj>
-- 提交版本：Git 标签 `final`
+- 提交版本：Git 标签 `p2`（Phase 1 为 `final`）
 
 ## 运行
 
-需要 Node.js 22 或更高版本。在项目根目录执行：
+需要 Node.js 22 或更高版本。在项目根目录：
 
 ```sh
 npm ci
-npm run cli
+npm run check                 # 严格类型检查 + 测试 + 正式构建
+npm run cli                   # 方式 A：默认代码装配（全部插件）
+npm run cli -- --config plugins.config.json   # 方式 B：配置装配
+npm run cli -- --no-optional-plugins         # Phase 1 最小装配，用于基线比较
 ```
 
-启动后提示符为 `svg>`；输入 `help` 查看全部语法，Ctrl+C 或 EOF 退出。也可先构建再运行：
+启动后提示符为 `svg>`；`help` 列出当前实际加载的命令，Ctrl+C 或 EOF 退出。Phase 1 的六种图形与十九个命令在最小装配下行为与 `final` 逐字节一致。
 
-```sh
-npm run build
-npm start
-```
-
-最小用例：
+最小用例（完整插件集）：
 
 ```text
 init 800 600
-create g scene
-create rect start 120 100 160 60 #4a90d9 in scene
-create text label 155 135 "开始" in scene
-move scene 0 100
-undo
+create box n1 120 100 160 60 "开始"
+create box n2 520 100 160 60 "处理数据"
+create line arrow1 280 130 520 130 black
+group flowchart n1 n2 arrow1
+set n2 fill #f5a623
+set n2 label "处理数据 v2"
+stats
 tree
 save demo.svg
 ```
 
-`demo.svg` 可直接在浏览器打开。
-
-## 示例回放
-
-PowerShell（在项目根目录）：
-
-```powershell
-Get-Content -Encoding utf8 examples/flowchart.cli | npm run cli
-Get-Content -Encoding utf8 examples/session.cli | npm run cli
-```
-
-Linux / macOS：
+## 双装配与回放
 
 ```sh
-npm run cli < examples/flowchart.cli
-npm run cli < examples/session.cli
+npm run cli < doc/transcript/cli-1.txt
+npm run cli -- --config plugins.baseline.json < doc/transcript/cli-1.txt
+npm run cli < doc/transcript/box.txt
+npm run cli -- --config plugins.config.json < doc/transcript/box.txt
 ```
 
-`flowchart.cli` 生成 [中文流程图](examples/flowchart.svg)，包含 8 个元素；`session.cli` 复现任务中的完整会话，包含两条预期错误提示。仅整行开头的 `#` 是注释，颜色 `#ffffff` 会保留。
+`doc/transcript/` 下保存输入、期望输出与所需 SVG；`test/transcript.test.ts` 会在固定临时目录中同时运行两种装配并逐字节比较。`dir` 会话需要固定的临时目录内容，具体步骤见项目文档。
 
-![示例流程图](examples/flowchart.svg)
+## VSCode 扩展
+
+```powershell
+cd vscode-svg-explorer
+npm install
+npm run compile
+npm test
+code --extensionDevelopmentPath="$PWD" samples
+```
+
+打开 `samples/example.svg` 查看 `[]` 标记、原生符号树 / 大纲与源码定位；`samples/broken.svg` 用于验证不完整 XML 清空大纲而不崩溃。
 
 ## 验证
 
 ```sh
 npm run check
+npm run metrics
 ```
 
-依次执行严格类型检查、27 项自动化测试、正式构建。测试包括真实 Node.js 子进程运行 CLI、全部编辑的完整撤销与重做、文件失败原子性、SVG 读写一致性和架构依赖检查。GitHub Actions 配置了 Windows / Ubuntu 两个平台的相同检查。
+`npm run check` 执行严格类型检查、77 项自动化测试（含真实 CLI 子进程、双装配 transcript、插件 host/loader、box、树标签、目录适配器）和正式构建。VSCode 扩展有独立的 13 项纯函数测试。GitHub Actions 对 Windows / Ubuntu 执行相同 CLI 检查。指标脚本从 `final` 到当前版本（或 `p2`）生成文件清单、内核 / 装配处 / 插件行数与圈复杂度增量。
 
 ## 阶段范围
 
-内置 `rect`、`circle`、`ellipse`、`line`、`text`、`g`。`box` 属后续插件化阶段，按要求返回 unknown shape type。导入支持这些元素及平移、正向等比缩放；完整 SVG/CSS 渲染、旋转、非等比变换、path、tspan 等不在本阶段支持范围内，不能处理的结构会报错并保留当前文档。详细语义见项目文档。
+四个扩展点均有内核侧接口和至少一个插件实现；`box` 以复合图形验证零内核改动；`dir` 通过适配器访问文件系统；两种装配共用同一注册/校验路径。完整语义、ADR、扩展点清单、截图和已知限制见 [doc/README.md](doc/README.md)。
