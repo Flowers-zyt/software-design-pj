@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260">
+  <title id="title">SVG Explorer outline example</title>
+  <!-- Containers are nested so the native Outline shows a tree. -->
+  <g id="flowchart" stroke="#333333" fill="none">
+    <g id="start">
+      <rect id="start-box" x="40" y="80" width="120" height="60" rx="8" fill="#f5a623" stroke="#333333"/>
+      <text x="100" y="116" text-anchor="middle" fill="#1a1a1a">Start</text>
+    </g>
+    <line id="arrow-1" x1="160" y1="110" x2="260" y2="110" stroke-width="2"/>
+    <g id="decision">
+      <polygon id="decision-shape" points="340,70 440,110 340,150 240,110" fill="#ffffff" stroke="#333333"/>
+      <text x="340" y="116" text-anchor="middle" fill="#1a1a1a">Ready?</text>
+    </g>
+  </g>
+  <text x="20" y="240" fill="#666666">Generated for the SVG Explorer sample.</text>
+</svg>

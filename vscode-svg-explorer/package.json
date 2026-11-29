@@ -1,0 +1,36 @@
+{
+  "name": "svg-svg-explorer",
+  "displayName": "SVG Explorer",
+  "description": "Explorer badge for .svg files and a native Outline for SVG source files.",
+  "version": "0.1.0",
+  "publisher": "svg-lab",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "files": [
+    "out/**/*",
+    "samples/**/*",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/vscode": "^1.85.0",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}
