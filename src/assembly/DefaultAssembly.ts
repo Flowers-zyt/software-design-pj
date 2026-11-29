@@ -1,6 +1,7 @@
 import type { PluginHost } from '../kernel/PluginHost.js';
 import { BuiltinPlugin } from '../plugins/builtin/BuiltinPlugin.js';
 import { StatsCommandPlugin } from '../plugins/command-stats/StatsCommandPlugin.js';
+import { DirCommandPlugin } from '../plugins/command-dir/DirCommandPlugin.js';
 
 /**
  * Code assembly (mode A): the only top-level file that changes when an
@@ -10,4 +11,5 @@ export function activateDefaultPlugins(host: PluginHost, includeOptional = true)
   host.install(new BuiltinPlugin());
   if (!includeOptional) return;
   host.install(new StatsCommandPlugin());
+  host.install(new DirCommandPlugin());
 }

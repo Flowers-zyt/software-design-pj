@@ -1,6 +1,7 @@
 {
   "plugins": [
     { "module": "./src/plugins/builtin" },
+    { "module": "./src/plugins/command-stats" },
     { "module": "./src/plugins/command-dir" }
   ]
 }
