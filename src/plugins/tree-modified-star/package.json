@@ -1,0 +1,11 @@
+{
+  "name": "@svgframe/plugin-tree-modified-star",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "description": "Dirty-star tree decorator",
+  "contributes": {
+    "decorators": ["modified-star"]
+  }
+}
