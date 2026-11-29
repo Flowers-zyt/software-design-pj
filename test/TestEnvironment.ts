@@ -28,6 +28,7 @@ export interface TestEnvironmentOptions {
 export class TestEnvironment {
   readonly registry: PluginRegistry;
   readonly codec: SvgCodec;
+  readonly files: FileStore;
   readonly editor: Editor;
   readonly services: HostServices;
   readonly host: PluginHost;
@@ -37,7 +38,8 @@ export class TestEnvironment {
   constructor(options: TestEnvironmentOptions = {}) {
     this.registry = new PluginRegistry();
     this.codec = options.codec ?? new SvgXmlCodec(this.registry);
-    this.editor = new Editor(options.files ?? new MemoryFileStore(), this.codec);
+    this.files = options.files ?? new MemoryFileStore();
+    this.editor = new Editor(this.files, this.codec);
     this.services = {
       directories: options.directories ?? new EmptyDirectoryReader(),
       events: this.editor.events,
