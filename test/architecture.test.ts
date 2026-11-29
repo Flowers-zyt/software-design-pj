@@ -58,6 +58,9 @@ test('production modules obey plugin-era dependency boundaries and one-class-per
       const roots = allowedRoots(file);
       assert.ok(roots.some(root => target === root || target.startsWith(`${root}\\`) || target.startsWith(`${root}/`)),
         `outward dependency: ${file} -> ${specifier}`);
+      if (file.replaceAll('\\', '/').startsWith('plugins/') && target.includes(`${resolve(SRC, 'kernel')}`)) {
+        assert.equal(basename(target), 'api.ts', `plugin must import only the public kernel API: ${file} -> ${specifier}`);
+      }
     }
   }
   assert.ok(classes >= 40, `expected class-based implementation; found ${classes}`);

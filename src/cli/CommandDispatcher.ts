@@ -1,4 +1,4 @@
-import type { Editor } from '../application/Editor.js';
+import type { EditorApi } from '../kernel/EditorApi.js';
 import type { CommandContext } from '../kernel/Command.js';
 import type { ExtensionRegistryView } from '../kernel/ExtensionRegistryView.js';
 import type { HostServices } from '../kernel/HostServices.js';
@@ -9,7 +9,7 @@ export class CommandDispatcher {
   private readonly tokenizer = new Tokenizer();
   constructor(
     private readonly registry: ExtensionRegistryView,
-    private readonly editor: Editor,
+    private readonly editor: EditorApi,
     private readonly services: HostServices,
   ) {}
   execute(line: string): readonly string[] {
