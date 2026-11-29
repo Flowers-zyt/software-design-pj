@@ -15,6 +15,11 @@ export class Text extends Shape {
   geometry(): Readonly<Record<string, string>> { return { x: this.origin.x, y: this.origin.y }; }
   move(dx: number, dy: number): void { this.origin.move(dx, dy); }
   scale(factor: number): void { this.origin.scale(factor); }
+  copy(): Text {
+    const copy = new Text(this.id, this.origin.x, this.origin.y, this.content);
+    this.copyStateTo(copy);
+    return copy;
+  }
   summary(): string { return this.withStyles(`${this.origin} ${JSON.stringify(this.content)}`); }
   override position(): string { return this.origin.toString(); }
   protected setGeometry(attr: string, value: string): boolean {

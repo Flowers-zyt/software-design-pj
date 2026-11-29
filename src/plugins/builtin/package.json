@@ -1,0 +1,13 @@
+{
+  "name": "@svgframe/plugin-builtin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "description": "Phase 1 built-in shapes and commands, installed through the plugin registry",
+  "contributes": {
+    "shapes": ["rect", "circle", "ellipse", "line", "text", "g"],
+    "commands": ["init", "read", "save", "canvas", "create", "delete", "move", "scale", "set",
+      "group", "ungroup", "addto", "front", "back", "tree", "show", "undo", "redo", "help"]
+  }
+}

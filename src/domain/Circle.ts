@@ -14,6 +14,11 @@ export class Circle extends Shape {
   geometry(): Readonly<Record<string, string>> { return { cx: this.center.x, cy: this.center.y, r: String(this.radius) }; }
   move(dx: number, dy: number): void { this.center.move(dx, dy); }
   scale(factor: number): void { this.center.scale(factor); this.radius = NumberValue.finite(this.radius * factor); }
+  copy(): Circle {
+    const copy = new Circle(this.id, this.center.x, this.center.y, String(this.radius));
+    this.copyStateTo(copy);
+    return copy;
+  }
   summary(): string { return this.withStyles(`cx=${this.center.x} cy=${this.center.y} r=${this.radius}`); }
   override position(): string { return this.center.toString(); }
   protected setGeometry(attr: string, value: string): boolean {

@@ -3,14 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SvgXmlCodec } from '../src/infrastructure/SvgXmlCodec.js';
 import { NodeFileStore } from '../src/infrastructure/NodeFileStore.js';
-import { Editor } from '../src/application/Editor.js';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
 import { MemoryFileStore } from './MemoryFileStore.js';
+import { TestEnvironment } from './TestEnvironment.js';
 
 test('external SVG sample assigns IDs and keeps all seven elements', () => {
-  const codec = new SvgXmlCodec();
+  const env = new TestEnvironment();
+  const codec = env.codec;
   const result = codec.decode(readFileSync('examples/other.svg', 'utf8'));
   assert.deepEqual(result.warnings, ['warning: assigned id rect1 to unnamed <rect>']);
   assert.equal(result.document.all().length, 7);
@@ -19,7 +18,8 @@ test('external SVG sample assigns IDs and keeps all seven elements', () => {
 });
 
 test('ID assignment reserves explicit IDs throughout the file and is case sensitive', () => {
-  const codec = new SvgXmlCodec();
+  const env = new TestEnvironment();
+  const codec = env.codec;
   const { document, warnings } = codec.decode('<svg><rect/><g><rect id="rect1"/><circle/><circle id="circle1"/></g><rect id="Rect2"/></svg>');
   assert.deepEqual(warnings, [
     'warning: assigned id rect2 to unnamed <rect>',
@@ -33,9 +33,10 @@ test('ID assignment reserves explicit IDs throughout the file and is case sensit
 
 test('all built-ins, text entities, empty text and inherited group styles round-trip', () => {
   const files = new MemoryFileStore();
-  const codec = new SvgXmlCodec();
-  const editor = new Editor(files, codec);
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ files });
+  const codec = env.codec;
+  const editor = env.editor;
+  const cli = env.cli;
   for (const line of [
     'init 300.5 200', 'create g scene', 'set scene fill #fff',
     'create rect r -1 2 3 4 in scene', 'create circle c 3 4 5 red in scene',
@@ -63,10 +64,11 @@ test('all built-ins, text entities, empty text and inherited group styles round-
 });
 
 test('malformed, unsupported and duplicate-ID reads retain document, save path and redo', () => {
-  const codec = new SvgXmlCodec();
   const files = new MemoryFileStore();
-  const editor = new Editor(files, codec);
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ files });
+  const codec = env.codec;
+  const editor = env.editor;
+  const cli = env.cli;
   cli.execute('init'); cli.execute('save old.svg');
   cli.execute('create rect r 0 0 1 1'); cli.execute('move r 3 4'); cli.execute('undo');
   const before = codec.encode(editor.document);
@@ -90,7 +92,8 @@ test('malformed, unsupported and duplicate-ID reads retain document, save path a
 });
 
 test('viewBox, root presentation attributes and prefixed SVG namespaces survive edits', () => {
-  const codec = new SvgXmlCodec();
+  const env = new TestEnvironment();
+  const codec = env.codec;
   const decoded = codec.decode('<s:svg xmlns:s="http://www.w3.org/2000/svg" width="400px" height="300" viewBox="10 20 200 150" fill="red"><s:circle id="c" r="10"/></s:svg>');
   const cloned = decoded.document.clone();
   assert.equal(cloned.attributes().viewBox, '10 20 200 150');
@@ -104,7 +107,8 @@ test('viewBox, root presentation attributes and prefixed SVG namespaces survive 
 });
 
 test('nested translate and uniform scale are normalized in SVG multiplication order', () => {
-  const codec = new SvgXmlCodec();
+  const env = new TestEnvironment();
+  const codec = env.codec;
   const document = codec.decode('<svg><g id="outer" transform="translate(60,40)"><g id="node" transform="translate(200,0) scale(0.8)"><rect id="r" x="0" y="0" width="120" height="60"/><text id="t" x="60" y="38" font-size="16">End</text></g></g></svg>').document;
   assert.deepEqual(document.find('r').geometry(), { x: '260', y: '40', width: '96', height: '48' });
   assert.equal(document.find('t').attributes()['font-size'], '12.8');
@@ -134,8 +138,9 @@ test('failed save keeps undo available and preserves existing target content', (
   const directory = mkdtempSync(join(tmpdir(), 'svg-editor-save-'));
   try {
     writeFileSync(join(directory, 'keep.txt'), 'keep');
-    const editor = new Editor(new NodeFileStore(), new SvgXmlCodec());
-    const cli = new CommandDispatcher(editor);
+    const env = new TestEnvironment({ files: new NodeFileStore() });
+    const editor = env.editor;
+    const cli = env.cli;
     cli.execute('init'); cli.execute('create g scene');
     assert.match(cli.execute(`save "${directory}"`)[0]!, /^error: cannot write file:/);
     assert.match(cli.execute('undo')[0]!, /^undone:/);

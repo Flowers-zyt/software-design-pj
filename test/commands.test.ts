@@ -1,10 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Editor } from '../src/application/Editor.js';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
 import { Tokenizer } from '../src/cli/Tokenizer.js';
-import { MemoryFileStore } from './MemoryFileStore.js';
 import { HistoryTestCodec } from './HistoryTestCodec.js';
+import { TestEnvironment } from './TestEnvironment.js';
 
 test('tokenizer preserves colors, quoted spaces, empty content, Unicode and Windows paths', () => {
   const tokenizer = new Tokenizer();
@@ -17,8 +15,9 @@ test('tokenizer preserves colors, quoted spaces, empty content, Unicode and Wind
 });
 
 test('every edit is one history entry; display and failed commands preserve redo', () => {
-  const editor = new Editor(new MemoryFileStore(), new HistoryTestCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ codec: new HistoryTestCodec() });
+  const editor = env.editor;
+  const cli = env.cli;
   assert.deepEqual(cli.execute('create g x'), ["error: no document. use 'init' or 'read' first"]);
   assert.ok(cli.execute('help').length > 10);
   cli.execute('init');
@@ -42,8 +41,9 @@ test('every edit is one history entry; display and failed commands preserve redo
 });
 
 test('failed recursive mutation is atomic, including when overflow occurs after earlier descendants', () => {
-  const editor = new Editor(new MemoryFileStore(), new HistoryTestCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ codec: new HistoryTestCodec() });
+  const editor = env.editor;
+  const cli = env.cli;
   for (const line of ['init', 'create g g', 'create circle a 1 1 1 in g', 'create circle b 1e308 0 1 in g']) cli.execute(line);
   const before = new HistoryTestCodec().encode(editor.document);
   assert.deepEqual(cli.execute('scale g 2'), ['error: number must be finite']);
@@ -55,8 +55,9 @@ test('failed recursive mutation is atomic, including when overflow occurs after 
 });
 
 test('IO barrier is applied only on success and edits release it', () => {
-  const editor = new Editor(new MemoryFileStore(), new HistoryTestCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ codec: new HistoryTestCodec() });
+  const editor = env.editor;
+  const cli = env.cli;
   cli.execute('init'); cli.execute('create g scene');
   assert.deepEqual(cli.execute('save'), ['error: no file path. use save <file.svg>']);
   assert.match(cli.execute('undo')[0]!, /^undone:/);
@@ -75,8 +76,9 @@ test('IO barrier is applied only on success and edits release it', () => {
 });
 
 test('create in, cycle errors, subtree deletion and z-order have reversible structural effects', () => {
-  const editor = new Editor(new MemoryFileStore(), new HistoryTestCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment({ codec: new HistoryTestCodec() });
+  const editor = env.editor;
+  const cli = env.cli;
   for (const line of ['init', 'create g scene', 'create g node in scene', 'create rect a 0 0 2 3 in node', 'create text t 1 2 "你好" in node']) {
     assert.ok(!cli.execute(line)[0]?.startsWith('error:'), line);
   }

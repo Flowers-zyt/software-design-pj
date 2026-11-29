@@ -16,6 +16,11 @@ export class Line extends Shape {
   }
   move(dx: number, dy: number): void { this.start.move(dx, dy); this.end.move(dx, dy); }
   scale(factor: number): void { this.start.scale(factor); this.end.scale(factor); }
+  copy(): Line {
+    const copy = new Line(this.id, this.start.x, this.start.y, this.end.x, this.end.y);
+    this.copyStateTo(copy);
+    return copy;
+  }
   summary(): string { return this.withStyles(`${this.start} -> ${this.end}`); }
   override position(): string { return `${this.start} -> ${this.end}`; }
   protected setGeometry(attr: string, value: string): boolean {

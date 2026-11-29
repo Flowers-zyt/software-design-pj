@@ -1,14 +1,15 @@
 import { DOMImplementation, DOMParser, XMLSerializer, type Document, type Element, type Node } from '@xmldom/xmldom';
 import type { SvgCodec } from '../application/ports/SvgCodec.js';
 import { SvgDocument } from '../domain/SvgDocument.js';
-import { ShapeFactory } from '../domain/ShapeFactory.js';
 import type { Shape } from '../domain/Shape.js';
+import type { ShapeCatalog } from '../kernel/ShapeCatalog.js';
 import { NumberValue } from '../domain/NumberValue.js';
 import { SvgTransform } from './SvgTransform.js';
 
 export class SvgXmlCodec implements SvgCodec {
   private static readonly namespace = 'http://www.w3.org/2000/svg';
-  private readonly factory = new ShapeFactory();
+
+  constructor(private readonly shapes: ShapeCatalog) {}
 
   decode(source: string): { document: SvgDocument; warnings: readonly string[] } {
     let xml: Document;
@@ -99,7 +100,7 @@ export class SvgXmlCodec implements SvgCodec {
       reserved.add(id);
       warnings.push(`warning: assigned id ${id} to unnamed <${type}>`);
     }
-    const shape = this.factory.fromSvg(type, id, attrs, element.textContent ?? '');
+    const shape = this.shapes.fromSvg(type, id, attrs, element.textContent ?? '');
     const transform = inheritedTransform.combine(SvgTransform.parse(attrs.transform ?? ''));
     const effective = { ...inheritedAttributes, ...attrs };
     if (!shape.isContainer) {
@@ -110,6 +111,7 @@ export class SvgXmlCodec implements SvgCodec {
     document.add(shape, parent);
     if (shape.isContainer) {
       for (const child of this.elements(element)) this.readShape(child, document, id, reserved, counters, warnings, transform, effective);
+      this.shapes.validateRead(shape);
     }
   }
 
@@ -125,7 +127,7 @@ export class SvgXmlCodec implements SvgCodec {
     return `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(xml)}\n`;
   }
   private writeShape(xml: Document, shape: Shape, depth: number): Element {
-    const element = xml.createElementNS(SvgXmlCodec.namespace, shape.type);
+    const element = xml.createElementNS(SvgXmlCodec.namespace, shape.xmlTag);
     for (const [name, value] of Object.entries(shape.attributes())) element.setAttribute(name, value);
     if (shape.text !== undefined) element.appendChild(xml.createTextNode(shape.text));
     for (const child of shape.children) {

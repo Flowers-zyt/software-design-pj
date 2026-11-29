@@ -1,14 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PassThrough } from 'node:stream';
-import { Editor } from '../src/application/Editor.js';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
 import { Repl } from '../src/cli/Repl.js';
-import { SvgXmlCodec } from '../src/infrastructure/SvgXmlCodec.js';
-import { MemoryFileStore } from './MemoryFileStore.js';
+import { TestEnvironment } from './TestEnvironment.js';
 
 test('tree prints Unicode connectors, every geometry type and subtree-only output', () => {
-  const cli = new CommandDispatcher(new Editor(new MemoryFileStore(), new SvgXmlCodec()));
+  const env = new TestEnvironment();
+  const cli = env.cli;
   for (const line of ['init', 'create g scene', 'create rect r 1 2 3 4 red in scene', 'create g nested in scene',
     'create ellipse e 1 2 3 4 in nested', 'create line l 1 2 3 4 black', 'create text t 5 6 "Hello world"']) cli.execute(line);
   assert.deepEqual(cli.execute('tree'), [
@@ -23,8 +21,9 @@ test('tree prints Unicode connectors, every geometry type and subtree-only outpu
 });
 
 test('ungroup materializes inherited paint while keeping explicit child overrides and sibling position', () => {
-  const editor = new Editor(new MemoryFileStore(), new SvgXmlCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment();
+  const editor = env.editor;
+  const cli = env.cli;
   for (const line of ['init', 'create g scene', 'create g pair in scene', 'set pair fill red', 'set pair stroke black',
     'create circle a 1 2 3 in pair', 'create circle b 4 5 6 blue in pair', 'create text after 0 0 "x" in scene']) cli.execute(line);
   cli.execute('ungroup pair');
@@ -38,16 +37,16 @@ test('ungroup materializes inherited paint while keeping explicit child override
 });
 
 test('interactive REPL displays the specified prompt and startup help and accepts commands', async () => {
+  const env = new TestEnvironment();
   const input = new PassThrough();
   const output = new PassThrough();
   let transcript = '';
   output.on('data', chunk => { transcript += String(chunk); });
-  const editor = new Editor(new MemoryFileStore(), new SvgXmlCodec());
-  const running = new Repl(new CommandDispatcher(editor)).run(input, output, true);
+  const running = new Repl(env.cli).run(input, output, true);
   input.end('init 320 240\ncreate g scene\ntree\n');
   await running;
   assert.match(transcript, /svg-editor 0\.1/);
   assert.match(transcript, /svg> /);
   assert.match(transcript, /canvas 320x240 created/);
-  assert.equal(editor.document.has('scene'), true);
+  assert.equal(env.editor.document.has('scene'), true);
 });

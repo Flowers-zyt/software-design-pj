@@ -1,6 +1,5 @@
 import { Group } from './Group.js';
 import { Shape } from './Shape.js';
-import { ShapeFactory } from './ShapeFactory.js';
 import { NumberValue } from './NumberValue.js';
 
 export class SvgDocument {
@@ -105,6 +104,7 @@ export class SvgDocument {
   }
   ungroup(id: string): void {
     const group = this.container(id);
+    if (!group.canUngroup) throw new Error(`cannot ungroup composite shape: ${id}`);
     const parent = this.parent(group);
     if (parent === this.root) throw new Error(`cannot ungroup top-level container: ${id}`);
     const index = parent.indexOf(group);
@@ -135,8 +135,7 @@ export class SvgDocument {
   }
   clone(): SvgDocument {
     const copy = new SvgDocument(this.width, this.height, Object.fromEntries(this.metadata));
-    const factory = new ShapeFactory();
-    for (const child of this.children) copy.root.insert(factory.copy(child));
+    for (const child of this.children) copy.root.insert(child.copy());
     return copy;
   }
 }

@@ -11,6 +11,8 @@ export abstract class Shape {
   }
 
   abstract get type(): string;
+  /** XML element name used when writing; composites may serialize as a generic tag. */
+  get xmlTag(): string { return this.type; }
   get id(): string { return this.idValue; }
   get label(): string { return `${this.type}#${this.id}`; }
   get children(): readonly Shape[] { return []; }
@@ -21,7 +23,14 @@ export abstract class Shape {
   abstract move(dx: number, dy: number): void;
   abstract scale(factor: number): void;
   abstract summary(): string;
+  abstract copy(): Shape;
   protected abstract setGeometry(attribute: string, value: string): boolean;
+
+  /** Copies encapsulated styles and imported attributes into a freshly built clone. */
+  protected copyStateTo(target: Shape): void {
+    for (const [key, value] of this.styles) target.styles.set(key, value);
+    for (const [key, value] of this.imported) target.imported.set(key, value);
+  }
 
   set(attribute: string, value: string): void {
     if (['fill', 'stroke', 'stroke-width'].includes(attribute)) {

@@ -22,6 +22,11 @@ export class Ellipse extends Shape {
     this.radiusX = NumberValue.finite(this.radiusX * factor);
     this.radiusY = NumberValue.finite(this.radiusY * factor);
   }
+  copy(): Ellipse {
+    const copy = new Ellipse(this.id, this.center.x, this.center.y, String(this.radiusX), String(this.radiusY));
+    this.copyStateTo(copy);
+    return copy;
+  }
   summary(): string { return this.withStyles(`cx=${this.center.x} cy=${this.center.y} rx=${this.radiusX} ry=${this.radiusY}`); }
   override position(): string { return this.center.toString(); }
   protected setGeometry(attr: string, value: string): boolean {

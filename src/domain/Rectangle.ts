@@ -24,6 +24,11 @@ export class Rectangle extends Shape {
     this.width = NumberValue.finite(this.width * factor);
     this.height = NumberValue.finite(this.height * factor);
   }
+  copy(): Rectangle {
+    const copy = new Rectangle(this.id, this.origin.x, this.origin.y, String(this.width), String(this.height));
+    this.copyStateTo(copy);
+    return copy;
+  }
   summary(): string { return this.withStyles(`x=${this.origin.x} y=${this.origin.y} w=${this.width} h=${this.height}`); }
   override position(): string { return this.origin.toString(); }
   protected setGeometry(attr: string, value: string): boolean {

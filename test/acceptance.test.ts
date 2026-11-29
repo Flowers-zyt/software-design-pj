@@ -4,15 +4,15 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Editor } from '../src/application/Editor.js';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
+import { NodeFileStore } from '../src/infrastructure/NodeFileStore.js';
 import { SvgXmlCodec } from '../src/infrastructure/SvgXmlCodec.js';
-import { MemoryFileStore } from './MemoryFileStore.js';
+import { TestEnvironment } from './TestEnvironment.js';
 
 test('every successful edit can be undone and redone with exact document snapshots', () => {
-  const codec = new SvgXmlCodec();
-  const editor = new Editor(new MemoryFileStore(), codec);
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment();
+  const codec = env.codec;
+  const editor = env.editor;
+  const cli = env.cli;
   cli.execute('init');
   const commands = [
     'create g outer', 'create g other', 'create rect a 10 20 30 40 red in outer',
@@ -43,9 +43,10 @@ test('every successful edit can be undone and redone with exact document snapsho
 });
 
 test('exact required errors leave the complete document and redo branch unchanged', () => {
-  const codec = new SvgXmlCodec();
-  const editor = new Editor(new MemoryFileStore(), codec);
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment();
+  const codec = env.codec;
+  const editor = env.editor;
+  const cli = env.cli;
   for (const line of ['init', 'create g scene', 'create rect r1 0 0 10 10 in scene', 'move r1 1 1', 'undo']) cli.execute(line);
   const snapshot = codec.encode(editor.document);
   const cases = [
@@ -70,8 +71,9 @@ test('exact required errors leave the complete document and redo branch unchange
 });
 
 test('all geometry attributes and common styles are editable only on appropriate types', () => {
-  const editor = new Editor(new MemoryFileStore(), new SvgXmlCodec());
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment();
+  const editor = env.editor;
+  const cli = env.cli;
   cli.execute('init');
   const samples: [string, string, readonly string[]][] = [
     ['rect', '1 2 3 4', ['x', 'y', 'width', 'height']],
@@ -96,9 +98,10 @@ test('all geometry attributes and common styles are editable only on appropriate
 });
 
 test('bad arity and malformed input never mutate the document or consume history', () => {
-  const codec = new SvgXmlCodec();
-  const editor = new Editor(new MemoryFileStore(), codec);
-  const cli = new CommandDispatcher(editor);
+  const env = new TestEnvironment();
+  const codec = env.codec;
+  const editor = env.editor;
+  const cli = env.cli;
   cli.execute('init'); cli.execute('create g scene');
   const snapshot = codec.encode(editor.document);
   const bad = [
@@ -131,7 +134,8 @@ test('real CLI replays the assignment transcript and remains usable after expect
     assert.match(result.stdout, /warning: assigned id rect1 to unnamed <rect>/);
     assert.match(result.stdout, /read examples\/other.svg \(7 elements\)/);
     assert.equal(result.stdout.split('\n').filter(line => line.startsWith('error:')).length, 2);
-    assert.equal(new SvgXmlCodec().decode(readFileSync(join(directory, 'demo.svg'), 'utf8')).document.all().length, 5);
+    const env = new TestEnvironment();
+    assert.equal(env.codec.decode(readFileSync(join(directory, 'demo.svg'), 'utf8')).document.all().length, 5);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
@@ -144,9 +148,21 @@ test('real CLI creates the Unicode flowchart and exits cleanly on EOF', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stderr, '');
     assert.ok(!result.stdout.includes('error:'), result.stdout);
-    const document = new SvgXmlCodec().decode(readFileSync(target, 'utf8')).document;
+    const env = new TestEnvironment();
+    const document = env.codec.decode(readFileSync(target, 'utf8')).document;
     assert.equal(document.all().length, 8);
     assert.equal(document.find('process-label').text, '处理数据 v2');
     assert.equal(document.find('process').geometry().y, '100');
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+});
+
+test('node file store remains usable through the plugin-based editor', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'svg-node-store-'));
+  try {
+    const env = new TestEnvironment({ files: new NodeFileStore() });
+    const target = join(directory, 'out.svg');
+    env.cli.execute('init'); env.cli.execute('create rect r 0 0 1 1');
+    assert.match(env.cli.execute(`save "${target}"`)[0]!, /^saved/);
+    assert.equal(new SvgXmlCodec(env.registry).decode(readFileSync(target, 'utf8')).document.has('r'), true);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
